@@ -91,6 +91,31 @@ Browsers restrict camera access when opening files directly (`file://`) for secu
 - Chain lightning is great for groups of same-colored orbs
 - Use both hands for firewall nodes
 
+## Deploy to Cloudflare Pages
+
+### Via GitHub (Auto-deploy on push)
+1. Push this repo to GitHub
+2. Go to [Cloudflare Pages](https://pages.cloudflare.com/)
+3. Create project → Connect to Git → Select repo
+4. Build settings:
+   - **Build command:** (leave empty)
+   - **Build output directory:** `/`
+5. Deploy
+
+### Via Wrangler CLI
+```bash
+npm install -g wrangler
+wrangler login
+wrangler pages deploy ./ --project-name=neon-blade
+```
+
+### Via Direct Upload
+1. Cloudflare Dashboard → Pages → Create project → Direct Upload
+2. Upload: `index.html`, `styles.css`, `game.js`
+3. Deploy
+
+Your game will be live at `https://neon-blade.pages.dev`
+
 ## License
 
 MIT License
