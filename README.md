@@ -43,22 +43,32 @@ Unlike traditional slicing games, NEON BLADE uses different hand gestures to act
 5. Maintain combos for higher scores
 6. Don't let your system integrity reach 0!
 
-## Running Locally
+## Running the Game
 
-Simply serve the files with any HTTP server:
+### Easiest Way (with Node.js installed)
+
+**Windows:** Double-click `start.bat`
+
+**Mac/Linux:** Run `./start.sh`
+
+This will start a local server and open your browser automatically.
+
+### Alternative Methods
 
 ```bash
-# Using Python
-python -m http.server 8000
+# Using the included server script
+node serve.js
 
-# Using Node.js (npx)
+# Using npx (no installation needed if you have Node.js)
 npx serve
 
-# Using PHP
-php -S localhost:8000
+# Using VS Code
+# Install "Live Server" extension, right-click index.html -> "Open with Live Server"
 ```
 
-Then open `http://localhost:8000` in your browser.
+### Why Do I Need a Server?
+
+Browsers restrict camera access when opening files directly (`file://`) for security. A local server (`http://localhost`) enables camera permissions needed for hand tracking.
 
 ## Requirements
 
