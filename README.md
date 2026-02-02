@@ -1,1 +1,86 @@
-# Mediapipe-game
+# NEON BLADE
+
+A cyberpunk-themed hand tracking game built with MediaPipe Hands. Slice through digital constructs using gesture-based controls in this unique take on the slicing game genre.
+
+## Features
+
+### Gesture-Based Controls
+Unlike traditional slicing games, NEON BLADE uses different hand gestures to activate special abilities:
+
+| Gesture | Action | Effect |
+|---------|--------|--------|
+| **Index Finger** | Precision Slice | Smaller hit radius but 2x points |
+| **Open Palm** | Wide Slash | Larger hit radius, hits multiple targets |
+| **Closed Fist** | Shield Mode | Blocks virus packets without taking damage |
+| **Peace Sign** | Chain Lightning | Connects and destroys all same-colored orbs |
+
+### Game Objects
+
+- **Data Orbs** (Cyan/Magenta/Green) - Standard targets, slice for points
+- **Virus Packets** (Red) - Avoid these! Use shield to block them
+- **Firewall Nodes** (Orange) - Requires both hands to slice for bonus points
+- **Chain Orbs** (Purple) - Use chain lightning to link multiple together
+
+### Power-Ups
+
+- **Double Points (x2)** - Yellow orb, doubles all points for 5 seconds
+- **Slow Motion (<<)** - Cyan orb, slows down all orbs for 5 seconds
+- **System Repair (+)** - Green orb, restores 30% health
+
+### Scoring System
+
+- Base points per orb
+- Combo multiplier (up to x20)
+- Gesture bonuses (precision = 2x, wide = 0.5x)
+- Chain lightning bonus for multiple hits
+
+## How to Play
+
+1. Open `index.html` in a modern web browser (Chrome recommended)
+2. Click "INITIALIZE SYSTEM" to start
+3. Allow camera access when prompted
+4. Use hand gestures to slice orbs and avoid viruses
+5. Maintain combos for higher scores
+6. Don't let your system integrity reach 0!
+
+## Running Locally
+
+Simply serve the files with any HTTP server:
+
+```bash
+# Using Python
+python -m http.server 8000
+
+# Using Node.js (npx)
+npx serve
+
+# Using PHP
+php -S localhost:8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+## Requirements
+
+- Modern web browser with WebGL support
+- Webcam
+- Good lighting for optimal hand tracking
+
+## Technology Stack
+
+- **MediaPipe Hands** - Real-time hand tracking
+- **HTML5 Canvas** - Game rendering
+- **Vanilla JavaScript** - Game logic
+- **CSS3** - Cyberpunk UI styling
+
+## Tips
+
+- Keep your hand in frame and well-lit
+- Use precision mode for single high-value targets
+- Switch to shield when viruses appear
+- Chain lightning is great for groups of same-colored orbs
+- Use both hands for firewall nodes
+
+## License
+
+MIT License

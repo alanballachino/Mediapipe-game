@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Blade - Hand Tracking Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1 class="neon-title">NEON BLADE</h1>
+            <p class="subtitle">A Cyberpunk Slicing Experience</p>
+            <div class="instructions">
+                <h3>CONTROLS</h3>
+                <div class="gesture-guide">
+                    <div class="gesture">
+                        <span class="gesture-icon">&#9757;</span>
+                        <span>Index Finger - Precision Slice</span>
+                    </div>
+                    <div class="gesture">
+                        <span class="gesture-icon">&#9995;</span>
+                        <span>Open Palm - Wide Slash</span>
+                    </div>
+                    <div class="gesture">
+                        <span class="gesture-icon">&#9994;</span>
+                        <span>Closed Fist - Shield Mode</span>
+                    </div>
+                    <div class="gesture">
+                        <span class="gesture-icon">&#9996;</span>
+                        <span>Peace Sign - Chain Lightning</span>
+                    </div>
+                </div>
+            </div>
+            <button id="start-btn" class="neon-btn">INITIALIZE SYSTEM</button>
+            <p class="camera-note">Camera access required for hand tracking</p>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen hidden">
+            <div class="loader"></div>
+            <p class="loading-text">CALIBRATING NEURAL INTERFACE...</p>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="game-canvas"></canvas>
+
+            <!-- HUD -->
+            <div id="hud">
+                <div id="score-container">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+                <div id="combo-container">
+                    <span class="hud-label">COMBO</span>
+                    <span id="combo">x1</span>
+                </div>
+                <div id="health-container">
+                    <span class="hud-label">INTEGRITY</span>
+                    <div id="health-bar">
+                        <div id="health-fill"></div>
+                    </div>
+                </div>
+                <div id="ability-container">
+                    <span class="hud-label">MODE</span>
+                    <span id="current-ability">SLICE</span>
+                </div>
+            </div>
+
+            <!-- Gesture Indicator -->
+            <div id="gesture-indicator"></div>
+
+            <!-- Power-up notification -->
+            <div id="powerup-notification" class="hidden"></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h1 class="neon-title glitch">SYSTEM FAILURE</h1>
+            <div class="final-stats">
+                <p>FINAL SCORE: <span id="final-score">0</span></p>
+                <p>MAX COMBO: <span id="max-combo">x1</span></p>
+                <p>ORBS SLICED: <span id="orbs-sliced">0</span></p>
+            </div>
+            <button id="restart-btn" class="neon-btn">REBOOT SYSTEM</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="game.js"></script>
+</body>
+</html>
